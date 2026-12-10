@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ansible Server Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span>ANSIBLE</span><small>SERVER MANAGER</small></a>
+    <div class="menu-label">БАС МӘЗІР</div>
+    <a class="menu-item" href="{% url 'dashboard' %}">▦ <span>Басқару панелі</span></a>
+    <a class="menu-item" href="{% url 'servers' %}">▣ <span>Серверлер</span></a>
+    <a class="menu-item" href="{% url 'monitoring' %}">◉ <span>Мониторинг</span></a>
+    <a class="menu-item" href="{% url 'automation' %}">⚙ <span>Автоматтандыру</span></a>
+    <a class="menu-item" href="{% url 'playbooks' %}">▤ <span>Playbooks</span></a>
+    <a class="menu-item" href="{% url 'inventory' %}">▥ <span>Инвентаризация</span></a>
+    <a class="menu-item" href="{% url 'tasks' %}">◷ <span>Тапсырмалар тарихы</span></a>
+    <div class="sidebar-bottom">
+        <a class="menu-item" href="{% url 'settings' %}">⚙ <span>Баптаулар</span></a>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}<button class="logout-button" type="submit">⇥ <span>Шығу</span></button>
+        </form>
+    </div>
+</div>
+<main class="main">
+    <header class="topbar">
+        <div><h1>{% block heading %}Басқару панелі{% endblock %}</h1><p>Ansible серверлерді басқару жүйесі</p></div>
+        <div class="user-chip"><div class="avatar">{{ request.user.username|first|upper }}</div><div><b>{{ request.user.username }}</b><small>Әкімші</small></div></div>
+    </header>
+    {% if messages %}{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}{% endif %}
+    {% block content %}{% endblock %}
+    <footer>Ansible Server Manager © 2026 <span>Django негізінде жасалған</span></footer>
+</main>
+<script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

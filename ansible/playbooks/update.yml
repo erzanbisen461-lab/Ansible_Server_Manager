@@ -1,0 +1,11 @@
+---
+- name: Debian/Ubuntu пакеттерін жаңарту
+  hosts: all
+  become: true
+  tasks:
+    - name: Пакеттер тізімін жаңарту
+      ansible.builtin.apt:
+        update_cache: true
+    - name: Орнатылған пакеттерді жаңарту
+      ansible.builtin.apt:
+        upgrade: dist

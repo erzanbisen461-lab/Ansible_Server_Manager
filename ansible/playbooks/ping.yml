@@ -1,0 +1,7 @@
+---
+- name: Серверлердің қолжетімділігін тексеру
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Ansible ping
+      ansible.builtin.ping:

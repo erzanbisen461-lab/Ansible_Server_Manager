@@ -1,0 +1,42 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Басқару панелі{% endblock %}
+{% block heading %}Шолу{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h2>Жүйеге шолу</h2><p>Сервер инфрақұрылымының ағымдағы жағдайы</p></div><a class="btn primary" href="{% url 'add_server' %}">＋ Сервер қосу</a></div>
+<section class="stats">
+    <article class="stat-card"><div class="stat-icon blue">▣</div><p>Барлық сервер</p><strong>{{ total_servers }}</strong><small>Тіркелген серверлер</small></article>
+    <article class="stat-card"><div class="stat-icon green">●</div><p>Онлайн серверлер</p><strong>{{ online_servers }}</strong><small>Қолжетімді серверлер</small></article>
+    <article class="stat-card"><div class="stat-icon red">●</div><p>Офлайн серверлер</p><strong>{{ offline_servers }}</strong><small>Назар аударуды қажет етеді</small></article>
+    <article class="stat-card"><div class="stat-icon purple">⚙</div><p>Орындалып жатқан тапсырмалар</p><strong>{{ running_tasks }}</strong><small>Белсенді тапсырмалар</small></article>
+</section>
+<section class="two-columns">
+    <article class="panel">
+        <div class="panel-title"><div><h3>Сервер инфрақұрылымы</h3><p>Серверлердің қолжетімділік көрсеткіші</p></div><span class="tag">LIVE DATA</span></div>
+        <div class="progress-label"><b>Онлайн серверлер</b><b>{{ online_servers }} / {{ total_servers }}</b></div>
+        <div class="progress"><div style="width:{{ online_percent }}%"></div></div>
+        <p class="muted">{{ online_percent }}% сервер онлайн күйінде.</p>
+        <a class="btn primary" href="{% url 'servers' %}">Серверлерді басқару →</a>
+    </article>
+    <article class="panel">
+        <h3>Жылдам әрекеттер</h3><p class="muted">Жүйенің негізгі функцияларына өту</p>
+        <a class="action-link" href="{% url 'add_server' %}">＋ Жаңа сервер қосу <b>→</b></a>
+        <a class="action-link" href="{% url 'playbooks' %}">▤ Playbook қарау <b>→</b></a>
+        <a class="action-link" href="{% url 'monitoring' %}">◉ Мониторингті ашу <b>→</b></a>
+    </article>
+</section>
+<section class="two-columns lower">
+    <article class="panel"><h3>Серверлер статусы</h3><canvas id="serverChart"></canvas></article>
+    <article class="panel"><h3>Соңғы тапсырмалар</h3>
+        {% for task in recent_tasks %}
+        <div class="task-row"><div><b>Тапсырма #{{ task.id }}</b><small>{% if task.playbook %}{{ task.playbook.name }}{% else %}Playbook көрсетілмеген{% endif %}</small></div><span class="pill">{{ task.get_status_display }}</span></div>
+        {% empty %}<p class="muted">Әзірге тапсырмалар жоқ.</p>{% endfor %}
+    </article>
+</section>
+<script>
+new Chart(document.getElementById('serverChart'), {
+ type:'doughnut',
+ data:{labels:['Онлайн','Офлайн','Қызмет көрсетуде'],datasets:[{data:[{{ online_servers }},{{ offline_servers }},{{ maintenance_servers }}],backgroundColor:['#24c995','#fb7185','#fbbf24'],borderWidth:0}]},
+ options:{responsive:true,plugins:{legend:{labels:{color:'#cbd5e1'}}}}
+});
+</script>
+{% endblock %}

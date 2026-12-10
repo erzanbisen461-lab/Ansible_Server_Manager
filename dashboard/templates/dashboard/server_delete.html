@@ -1,0 +1,5 @@
+{% extends 'dashboard/base.html' %}
+{% block heading %}Серверді жою{% endblock %}
+{% block content %}
+<div class="panel confirm-panel"><div class="stat-icon red">!</div><h2>Серверді жоюға сенімдісіз бе?</h2><p><b>{{ server.name }}</b> ({{ server.host }}) сервері деректер базасынан жойылады.</p><form method="post">{% csrf_token %}<button class="btn danger" type="submit">Иә, жою</button> <a class="btn secondary" href="{% url 'servers' %}">Болдырмау</a></form></div>
+{% endblock %}

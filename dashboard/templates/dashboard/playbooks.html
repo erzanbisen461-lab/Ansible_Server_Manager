@@ -1,0 +1,4 @@
+{% extends 'dashboard/base.html' %}{% block heading %}Ansible Playbooks{% endblock %}
+{% block content %}<div class="page-heading"><div><h2>Playbook кітапханасы</h2><p>Серверлерді конфигурациялауға арналған YAML сценарийлері</p></div></div>
+<div class="playbook-grid">{% for playbook in playbooks %}<article class="panel playbook-card"><div class="stat-icon blue">▤</div><h3>{{ playbook.name }}</h3><p>{{ playbook.description }}</p><code>{{ playbook.file_path }}</code><form method="post" action="{% url 'run_playbook' playbook.pk %}">{% csrf_token %}<button class="btn primary" type="submit">▶ DEMO іске қосу</button></form></article>{% empty %}<div class="panel"><p>Playbook әлі тіркелмеген. Алдымен /admin/ арқылы қосыңыз.</p></div>{% endfor %}</div>
+<div class="notice">Қауіпсіздік үшін бұл батырма әзірше тек DEMO тапсырмасын тіркейді және серверге команда жібермейді.</div>{% endblock %}

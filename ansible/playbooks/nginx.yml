@@ -1,0 +1,15 @@
+---
+- name: Nginx орнату
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Nginx пакетін орнату
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+    - name: Nginx қызметін іске қосу
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true

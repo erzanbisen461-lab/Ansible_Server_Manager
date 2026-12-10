@@ -1,0 +1,4 @@
+{% extends 'dashboard/base.html' %}{% block heading %}Мониторинг{% endblock %}
+{% block content %}<div class="page-heading"><div><h2>Сервер мониторингі</h2><p>Тіркелген серверлердің ағымдағы статусы</p></div></div>
+<div class="notice">Ескерту: бұл нұсқада CPU, RAM және Disk көрсеткіштері нақты серверден алынбайды. Нақты метрикаларды жинау үшін SSH/Ansible интеграциясын қосу қажет.</div>
+<div class="panel table-wrap"><table><thead><tr><th>Сервер</th><th>IP мекенжайы</th><th>Операциялық жүйе</th><th>Статус</th></tr></thead><tbody>{% for server in servers %}<tr><td>{{ server.name }}</td><td>{{ server.host }}</td><td>{{ server.operating_system }}</td><td><span class="status {{ server.status }}">{{ server.get_status_display }}</span></td></tr>{% empty %}<tr><td colspan="4" class="empty">Серверлер жоқ.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

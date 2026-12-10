@@ -1,0 +1,4 @@
+{% extends 'dashboard/base.html' %}{% block heading %}Автоматтандыру{% endblock %}
+{% block content %}<div class="page-heading"><div><h2>Ansible автоматтандыру орталығы</h2><p>Сервер конфигурациясын автоматтандыруға арналған құралдар</p></div></div>
+<div class="two-columns"><div class="panel"><h3>Playbook кітапханасы</h3><p class="muted">Дайын автоматтандыру сценарийлерін қарау.</p><a class="btn primary" href="{% url 'playbooks' %}">Playbook ашу →</a></div><div class="panel"><h3>Тапсырмалар тарихы</h3><p class="muted">Іске қосылған тапсырмалар мен олардың статустары.</p><a class="btn secondary" href="{% url 'tasks' %}">Тарихты қарау →</a></div></div>
+<div class="notice">Playbook іске қосу әзірше DEMO режимінде. Нақты Ansible орындау механизмі әлі қосылмаған.</div>{% endblock %}

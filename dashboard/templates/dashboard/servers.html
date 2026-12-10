@@ -1,0 +1,9 @@
+{% extends 'dashboard/base.html' %}
+{% block title %}Серверлер{% endblock %}{% block heading %}Серверлер{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h2>Серверлер тізімі</h2><p>Инфрақұрылымға қосылған серверлерді басқару</p></div><a class="btn primary" href="{% url 'add_server' %}">＋ Сервер қосу</a></div>
+<div class="panel table-wrap"><table><thead><tr><th>Атауы</th><th>IP мекенжайы</th><th>Пайдаланушы</th><th>Порт</th><th>ОЖ</th><th>Статус</th><th>Әрекет</th></tr></thead><tbody>
+{% for server in servers %}<tr><td><b>{{ server.name }}</b></td><td>{{ server.host }}</td><td>{{ server.username }}</td><td>{{ server.port }}</td><td>{{ server.operating_system }}</td><td><span class="status {{ server.status }}">{{ server.get_status_display }}</span></td><td><a class="table-link" href="{% url 'edit_server' server.pk %}">Өзгерту</a> <a class="table-link danger-text" href="{% url 'delete_server' server.pk %}">Жою</a></td></tr>
+{% empty %}<tr><td colspan="7" class="empty">Әзірге сервер қосылмаған. «Сервер қосу» батырмасын басыңыз.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
